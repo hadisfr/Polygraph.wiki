@@ -1,33 +1,33 @@
-/*
- *      Polygraph (release 0.1)
- *      Signature generation algorithms for polymorphic worms
- *
- *      Copyright (c) 2004-2005, Intel Corporation
- *      All Rights Reserved
- *
- *  This software is distributed under the terms of the Eclipse Public
- *  License, Version 1.0 which can be found in the file named LICENSE.
- *  ANY USE, REPRODUCTION OR DISTRIBUTION OF THIS SOFTWARE CONSTITUTES
- *  RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT
- */
+# Polygraph (release 0.1)
+Signature generation algorithms for polymorphic worms
+
+Copyright (c) 2004-2005, Intel Corporation  
+All Rights Reserved
+
+This software is distributed under the terms of the Eclipse Public
+License, Version 1.0 which can be found in the file named LICENSE.
+ANY USE, REPRODUCTION OR DISTRIBUTION OF THIS SOFTWARE CONSTITUTES
+RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT
 
 The following steps are to install the Polygraph code, and to run the
 included experiments. 
 
-Step 1: Install dependencies
+## Step 1: Install dependencies
 Make and install dependencies (see README.dependencies).
-NOTE: you must patch libstree using libstree-annotation.diff
-NOTE: you must patch sary using sary_next_offset.diff
 
-Step 2: Install Polygraph code
-From the polygraph subdirectory, run 'python setup.py'. Optionally,
-use --home=installdir to specify where to install.
+__NOTE__: you must patch [libstree using libstree-annotation.diff](../blob/master/libstree-annotation.diff)
+
+__NOTE__: you must patch sary using [sary_next_offset.diff](../blob/master/sary_next_offset.diff)
+
+## Step 2: Install Polygraph code
+From the polygraph subdirectory, run [`python setup.py`](../blob/master/setup.py). Optionally,
+use `--home=installdir` to specify where to install.
 
 The next steps are to run the experiments in the included test bed. You can
 skip these steps if you don't want to run these particular experiments, though
 it could be useful to get an idea of how to use the polygraph code.
 
-Step 3: Acquire and preprocess traces
+## Step 3: Acquire and preprocess traces
 Polygraph uses traces of innocuous traffic during signature generation to help 
 estimate how likely tokens are to appear in innocuous streams, to estimate 
 the overall false positive rate of generated signatures, and to set the
@@ -35,18 +35,19 @@ threshold in bayes signatures. The test bed uses additional traces to
 measure the false positive rate of generated signatures.
 
 To run the experiments in the included test bed, you will need four traces:
-Two traces of port 53 (DNS), and two traces of port 80 (HTTP). One trace
+Two traces of port `53` (DNS), and two traces of port `80` (HTTP). One trace
 for each port will be used for training, and the other for evaluation.
 Due to privacy concerns, we are not able to distribute the traces we used
 to generate our published results. Sample, toy traces are included in
-experiments/traces/, but these should NOT be used for real experiments. 
+[experiments/traces/](../blob/master/experiments/traces/), but these should NOT be used for real experiments. 
 They may be used to verify that the Polygraph code and test bed are installed
 and running correctly.
 
 Once you have acquired the appropriate traces, they must be converted to
 'streamfiles', which consist of the reconstructed network streams. To build
 a streamfile, run:
-reconstruct_streams [--nosary] outname pcapfile1 [pcapfile2] [pcapfile3]... 
+
+    reconstruct_streams [--nosary] outname pcapfile1 [pcapfile2] [pcapfile3]... 
 
 By default, this will will build a streamfile called 'outname' out of the
 specified pcap trace files, and build a suffix array to allow them to be
@@ -55,29 +56,29 @@ for training, but are not necessary for evaluation traces. Note that in
 the current implementation, network streams that span multiple pcap files
 will be broken into separate streams in the resulting streamfile.
 
-Step 4: Generate workloads
+## Step 4: Generate workloads
 The next step is to generate the polymorphic worm workloads. This can be
-done simply by running experiments/workloads/generate_workloads.py
+done simply by running [experiments/workloads/generate_workloads.py](../blob/master/experiments/workloads/generate_workloads.py)
 
-Step 5: Configuration
-Edit experiments/config.py to specify where the streamfiles and workloads
+## Step 5: Configuration
+Edit [experiments/config.py](../blob/master/experiments/config.py) to specify where the streamfiles and workloads
 are located.
 
-Step 6: Run experiments
-There are several 'run.py' scripts in subdirectories of 'experiments'.
+## Step 6: Run experiments
+There are several 'run.py' scripts in subdirectories of [experiments](../blob/master/experiments).
 Each 'run.py' script will run a particular experiment from the paper.
 Experiments included are:
-single_workload: suspicious pool contains samples from 1 worm
-	apache_host
-	atphttpd
-	lion
-single_noise: suspicious pool contains samples from 1 worm, and 'noise' 
+* single_workload: suspicious pool contains samples from 1 worm
+	* apache_host
+	* atphttpd
+	* lion
+* single_noise: suspicious pool contains samples from 1 worm, and 'noise' 
 	      innocuous requests
-	apache_host
-	atphttpd
-	lion
-mixed_workloads: suspicious pool contains multiple worm types, and noise
-	http
+	* apache_host
+	* atphttpd
+	* lion
+* mixed_workloads: suspicious pool contains multiple worm types, and noise
+	* http
 
 When each experiment is run, a subdirectory will be created named after the
 current time. That directory will contain results in a format suitable for
